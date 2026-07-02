@@ -24,6 +24,7 @@ _: {
           nixfmt
           vscode
           claude-code
+          dbeaver-bin
         ];
       };
     };
