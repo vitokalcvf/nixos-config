@@ -11,6 +11,15 @@ let
         Experimental = true;
       };
     };
+
+    # Nos IdeaPad o driver ideapad_laptop registra o Bluetooth com soft-block de
+    # rfkill ligado, entao o adaptador aparece como "sem adaptadores" no DMS ate
+    # ser desbloqueado. A regra abaixo remove o soft-block sempre que o
+    # dispositivo rfkill de bluetooth surge, cobrindo tanto o boot quanto o
+    # recarregamento do modulo no resume.
+    services.udev.extraRules = ''
+      SUBSYSTEM=="rfkill", ATTR{type}=="bluetooth", ATTR{soft}="0"
+    '';
   };
 in
 {
