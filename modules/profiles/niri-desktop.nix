@@ -14,6 +14,7 @@
         self.nixosModules.workPackages
         self.nixosModules.notesPackages
         self.nixosModules.desktopBase
+        self.nixosModules.bluetooth
         self.nixosModules.pipewireAudio
         self.nixosModules.fuxiH3AudioFix
       ];
